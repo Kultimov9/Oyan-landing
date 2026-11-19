@@ -12,6 +12,7 @@
         <span class="brand-name">OYAN</span>
       </a>
       <nav class="nav-links">
+        <a href="#week" class="nav-link" @click.prevent="goTo('week')">{{ t('nav.week') }}</a>
         <a href="#features" class="nav-link" @click.prevent="goTo('reel')">{{ t('nav.features') }}</a>
         <a href="#ai" class="nav-link" @click.prevent="goTo('mentor')">{{ t('nav.ai') }}</a>
         <LangSwitch />
@@ -25,9 +26,10 @@
          элементам с текстом, а текст меняется. -->
     <main :key="locale" ref="storyEl" class="story">
       <div class="stage">
-        <SceneHero />
+        <SceneHero @go="goTo" />
         <SceneFeed />
         <SceneTimer />
+        <SceneWeek />
         <SceneReel />
         <SceneMentor />
         <SceneFinale :meters="meters" />
@@ -64,6 +66,7 @@ import StoreButton from '../components/home/StoreButton.vue'
 import SceneHero from '../components/home/SceneHero.vue'
 import SceneFeed from '../components/home/SceneFeed.vue'
 import SceneTimer from '../components/home/SceneTimer.vue'
+import SceneWeek from '../components/home/SceneWeek.vue'
 import SceneReel from '../components/home/SceneReel.vue'
 import SceneMentor from '../components/home/SceneMentor.vue'
 import SceneFinale from '../components/home/SceneFinale.vue'
@@ -84,6 +87,8 @@ const SCENES = [
   { name: 'hero', id: 'top', layer: '.hero', len: 130, enter: 0 },
   { name: 'feed', id: 'antiscroll', layer: '.feed-scene', len: 340, enter: 0.07 },
   { name: 'timer', id: 'timer', layer: '.timer-scene', len: 300, enter: 0.12 },
+  // Ссылка ведёт в кадр, где карточка уже собрана из цифр.
+  { name: 'week', id: 'week', layer: '.week-scene', len: 340, enter: 0.28 },
   { name: 'reel', id: 'features', layer: '.reel-scene', len: 380, enter: 0.1 },
   { name: 'mentor', id: 'ai', layer: '.mentor-scene', len: 280, enter: 0.12 },
   { name: 'finale', id: 'get', layer: '.finale', len: 140, enter: 1 },

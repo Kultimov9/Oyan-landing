@@ -16,6 +16,12 @@
         <div class="hero-foot">
           <p class="hero-sub">{{ t('hero.sub') }}</p>
           <div class="hero-actions"><StoreButton /></div>
+          <!-- Что нового: ведёт сразу к сцене с карточкой недели. -->
+          <a href="#week" class="hero-new" @click.prevent="emit('go', 'week')">
+            <b>{{ t('hero.newTag') }}</b>
+            <span>{{ t('hero.newText') }}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -34,6 +40,9 @@ import OyanRing from './OyanRing.vue'
 import StoreButton from './StoreButton.vue'
 import { useScene, gsap, clamp01 } from '../../composables/useStory'
 import { t } from '../../i18n'
+
+// go — переход к сцене по её имени (см. goTo в HomeView).
+const emit = defineEmits(['go'])
 
 const layer = ref(null)
 
@@ -63,7 +72,7 @@ useScene('hero', layer, ({ tl, layer, q, portal }) => {
       0.6,
     )
     .from(q('.line-in'), { yPercent: 118, duration: 1, stagger: 0.11 }, 0.35)
-    .from(q('.hero-sub, .hero-actions'), { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.09 }, 0.95)
+    .from(q('.hero-sub, .hero-actions, .hero-new'), { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.09 }, 0.95)
     .from(q('.hero-hint-in'), { autoAlpha: 0, duration: 0.9 }, 1.5)
 
   // Куда везти кольцо, чтобы оно встало в центр экрана, и во сколько раз
@@ -202,6 +211,49 @@ useScene('hero', layer, ({ tl, layer, q, portal }) => {
 .hero-actions {
   margin-top: clamp(18px, 3.4svh, 32px);
 }
+.hero-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  margin-top: clamp(12px, 2.2svh, 18px);
+  padding: 7px 14px 7px 7px;
+  border-radius: 18px;
+  border: 1px solid rgba(206, 92, 255, 0.35);
+  background: rgba(124, 92, 255, 0.12);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--cream);
+  text-align: left;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.hero-new:hover {
+  background: rgba(124, 92, 255, 0.22);
+  border-color: rgba(206, 92, 255, 0.6);
+}
+.hero-new b {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #8a5cff, #ce5cff);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-new svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--violet-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hero-hint {
   position: absolute;
   left: 0;
@@ -239,17 +291,28 @@ useScene('hero', layer, ({ tl, layer, q, portal }) => {
   }
 }
 
-/* Невысокий экран: подсказка «листай» легла бы на кнопку, а кольцо в полный
-   размер упёрлось бы в шапку — уменьшаем его и опускаем блок под неё. */
-@media (max-height: 700px) {
+/* Подсказка «листай» помещается под блоком только на высоком экране. */
+@media (max-height: 800px) {
   .hero-hint {
     display: none;
   }
+}
+/* Невысокий экран: кольцо в полный размер упёрлось бы в шапку — уменьшаем его
+   и опускаем блок под неё. */
+@media (max-height: 700px) {
+  /* Под кнопкой стоит ещё плашка «Новое» — кольцо уступает ей место. */
   .hero-ring-slot {
-    width: min(50vw, 26svh);
+    width: min(46vw, 22svh);
   }
   .hero-grid {
     padding-top: 48px;
+  }
+}
+/* Ещё ниже (маленький iPhone с панелями браузера): плашка «Новое» уже не
+   помещается под кнопкой. Сцена с карточкой недели всё равно впереди. */
+@media (max-height: 620px) {
+  .hero-new {
+    display: none;
   }
 }
 /* Совсем низкий (телефон на боку): уменьшаем и кольцо. */

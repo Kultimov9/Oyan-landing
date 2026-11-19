@@ -1,5 +1,5 @@
 <template>
-  <!-- Сцена 4. Что внутри: карточки едут горизонтально, как сторис. Та, что
+  <!-- Сцена 5. Что внутри: карточки едут горизонтально, как сторис. Та, что
        в центре, «оживает» — внутри неё срабатывает маленькая анимация. -->
   <section ref="layer" class="layer reel-scene">
     <header class="reel-head">
@@ -140,9 +140,9 @@ useScene('reel', layer, ({ tl, layer, q, portal }) => {
     if (now !== active.value) active.value = now
   }
 
-  // Первый кадр виден ещё на экране телефона (в миниатюре): карточки уже на
-  // месте. Заголовок и точки появляются, когда камера влетела внутрь, — в
-  // узком экране телефона заголовок был бы обрезан.
+  // Первый кадр виден ещё внутри карточки недели из прошлой сцены (в
+  // миниатюре): карточки уже на месте. Заголовок и точки появляются, когда
+  // камера влетела внутрь, — в узкой карточке заголовок был бы обрезан.
   tl.from(q('.reel-head'), { autoAlpha: 0, y: 30, duration: 0.06, ease: 'power2.out' }, 0.01)
     .from(q('.reel-dots'), { autoAlpha: 0, duration: 0.05 }, 0.04)
     .to(pos, { v: n - 1, duration: 0.76 }, 0.1)
@@ -162,7 +162,7 @@ useScene('reel', layer, ({ tl, layer, q, portal }) => {
     const x = o ? o.left + o.width / 2 - l.left : l.width / 2
     const y = o ? o.top + o.height / 2 - l.top : l.height / 2
     const reach = Math.hypot(Math.max(x, l.width - x), Math.max(y, l.height - y))
-    return { clip: `circle(${(iris.p * reach).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)` }
+    return { circle: { x, y, r: iris.p * reach } }
   })
 
   // Положение карусели и то, какая карточка «оживлена».
