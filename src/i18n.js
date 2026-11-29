@@ -8,6 +8,7 @@ const STORAGE_KEY = 'oyan-lang'
 export const LOCALES = [
   { code: 'kk', label: 'ҚАЗ' },
   { code: 'ru', label: 'РУС' },
+  { code: 'en', label: 'ENG' },
 ]
 
 export const messages = {
@@ -206,6 +207,7 @@ export const messages = {
       linkInvalid: 'Сілтеме жарамсыз немесе ескірген. Қосымшадан жаңасын сұраңыз.',
       tooShort: 'Құпия сөз кемінде 6 таңбадан тұруы керек.',
       mismatch: 'Құпия сөздер сәйкес келмейді.',
+      failed: 'Құпия сөзді жаңарту мүмкін болмады',
     },
   },
 
@@ -404,6 +406,206 @@ export const messages = {
       linkInvalid: 'Ссылка недействительна или устарела. Запросите новую в приложении.',
       tooShort: 'Пароль должен быть не короче 6 символов.',
       mismatch: 'Пароли не совпадают.',
+      failed: 'Не удалось обновить пароль',
+    },
+  },
+  // Английский — для тех, кто пришёл не из Казахстана и не из России: по
+  // карточке недели из чужой сторис или по приглашению в парную привычку.
+  en: {
+    meta: {
+      title: 'Oyan — wake up and start',
+      description:
+        'Oyan is a habit tracker that catches you reaching for the feed and gives you back five minutes. Habits, goals, reflection, a personal AI coach, shared habits with friends, and a weekly recap card for your Stories.',
+    },
+    nav: {
+      week: 'Weekly recap',
+      features: 'Features',
+      ai: 'AI coach',
+      get: 'Download',
+    },
+    hero: {
+      line1: 'Wake up.',
+      line2: 'Start.',
+      line3: 'Grow.',
+      sub: 'A habit tracker that catches you reaching for the feed and gives you back your five minutes.',
+      scroll: 'scroll — you’re good at it',
+      newTag: 'New',
+      newText: 'Weekly recap for your Stories',
+    },
+    // Сцена «лента».
+    feed: {
+      cap1: 'Just a quick look.',
+      clockLabel: 'in the feed',
+      cap2: 'And the evening’s gone.',
+      bannerNow: 'now',
+      bannerTitle: 'You opened Instagram',
+      bannerBody: 'Maybe “Reading” first? Just 5 minutes.',
+      cap3: 'Oyan catches that moment.',
+      cap3Sub: 'No blocking, no bans. Just the right question at the right time.',
+      fine: 'Works on iPhone through Shortcuts. Setup takes a couple of minutes, right from Oyan’s home screen.',
+      tags: ['you won’t believe', 'watch till the end', 'part 7', 'one more video', 'top 5 this week', 'wait for it'],
+    },
+    // Сцена «таймер».
+    timer: {
+      caps: [
+        { title: 'Five minutes instead of the feed.', sub: 'Tap the banner — and the timer is already running.' },
+        {
+          title: 'Not a marathon. One small step.',
+          sub: 'Want to keep going? Go on. If not — that’s already enough.',
+        },
+        { title: 'Done. Your streak grows.', sub: 'Small steps add up to a habit.' },
+      ],
+      back: 'Back',
+      habit: 'Reading',
+      hint: 'Just start — you can stop anytime',
+      pause: 'Pause',
+      done: 'Done',
+      counted: 'Habit counted',
+      streak: 'days in a row',
+    },
+    // Сцена «итоги недели»: надписи на карточке — как в приложении.
+    week: {
+      eyebrow: 'Weekly recap',
+      caps: [
+        {
+          title: 'On Sunday — your week.',
+          sub: 'Oyan sums it up in one card: how many times you chose doing over scrolling.',
+        },
+        {
+          title: 'One tap — and it’s in your Stories.',
+          sub: 'The image is already Stories-sized. Habit names show only if you turn them on.',
+        },
+        {
+          title: 'Friends see it. And start their own.',
+          sub: 'The card carries Oyan’s address. The next week like this could be theirs.',
+        },
+      ],
+      card: {
+        title: 'My week',
+        range: 'November 9–15',
+        stats: [
+          { value: 7, label: 'times I chose doing over scrolling' },
+          { value: 35, label: 'minutes of doing instead of scrolling' },
+          { value: 12, label: 'habits completed' },
+        ],
+        note: '23 times I reached for the feed',
+        tagline: 'the app against doomscrolling',
+        site: 'oyan-app.netlify.app',
+      },
+      story: { you: 'Your story', now: 'now' },
+      reactions: ['What app is this?', 'I want this too 🔥', 'Send me the link'],
+      fans: [
+        { value: 4, label: 'times I chose doing over scrolling' },
+        { value: 11, label: 'times I chose doing over scrolling' },
+      ],
+    },
+    // Сцена «что внутри».
+    reel: {
+      eyebrow: 'What’s inside',
+      title: 'Everything you need to move in small steps',
+      cards: [
+        {
+          title: 'Habits',
+          text: 'One-tap start, a timer and streaks. Did it today — your streak grows.',
+        },
+        {
+          title: 'Tasks with a date',
+          text: 'Put a task on the right day — Oyan reminds you then, and not a moment before.',
+        },
+        {
+          title: 'Goals in steps',
+          text: 'A big goal splits into steps with deadlines. You always see what’s left.',
+        },
+        {
+          title: 'Reflection',
+          text: 'Thirty seconds in the evening: your mood, what got in the way, a few words about the day.',
+        },
+        {
+          title: 'Together with a friend',
+          text: 'A shared habit and a shared streak. Friend slowing down? Give them a nudge.',
+        },
+        { title: 'Progress', text: 'A heat map and charts show your rhythm.' },
+      ],
+      ui: {
+        habits: ['💪 Warm-up', '📚 Reading', '📘 Spanish'],
+        habitsDone: '3 of 3 done',
+        today: 'Today',
+        task1: 'Call the bank',
+        planned: 'Planned',
+        task2: 'Renew insurance',
+        task2Date: 'Fri, Oct 3 · 9:00 AM',
+        toastTitle: 'Today’s the day for this 📌',
+        goal: '🎯 Read 10 books',
+        goalStep: 'Step 6 of 10',
+        goalSteps: ['“Atomic Habits”', '“Deep Work”', '“Thinking, Fast and Slow”'],
+        mood: 'How was your day?',
+        obstacles: ['No energy', 'Distracted by my phone', 'No time'],
+        pair: 'Running with a friend',
+        you: 'You',
+        friend: 'Friend',
+        nudge: 'Nudge 👋',
+        days: '30 days',
+      },
+    },
+    ai: {
+      eyebrow: 'Personal AI coach',
+      title1: 'It knows you',
+      title2: 'and moves you forward',
+      chips: ['💪 Warm-up — done', '📚 Reading · 4 days in a row', '😮‍💨 No energy yesterday', '🎯 Goal: 10 books'],
+      msg: 'Hi. I see you’ve already warmed up today — a good start. Maybe find five minutes to read while you’re still in the mood?',
+      btnPrimary: 'Start 5 minutes →',
+      btnGhost: 'Not now — remind me tonight',
+      note: 'Powered by Claude from Anthropic. Warm, to the point, no pressure. Your data goes to the AI only with your consent.',
+    },
+    finale: {
+      odo1: 'You scrolled ≈ {m} ft to get here.',
+      odo2: 'From here on — less scrolling, more doing.',
+      trust: 'Free · No ads · For iPhone',
+      odoLabel: 'scrolled',
+      meter: 'ft',
+    },
+    cta: {
+      title: 'Time to wake up',
+      sub: 'One step today — and tomorrow’s you will say thanks.',
+      appStore: 'Coming soon to the App Store',
+      appStoreReady: 'Download on the App Store',
+      googlePlay: 'Coming soon to Google Play',
+      googlePlayReady: 'Get it on Google Play',
+    },
+    footer: {
+      privacy: 'Privacy policy',
+      note: 'change your life in small steps',
+    },
+    join: {
+      title: 'You’re invited',
+      sub: 'Join a shared habit in Oyan — you’ll see each other’s progress every day.',
+      codeLabel: 'Invite code',
+      open: 'Open in Oyan',
+      copy: 'Copy code',
+      copied: 'Code copied',
+      stepsTitle: 'Don’t have the app, or the button didn’t work?',
+      step1Link: 'Install Oyan',
+      step1Rest: ' and log in.',
+      step2: 'Open the Habits tab.',
+      step3: 'At the bottom of the Shared habits section, tap “I have a code from a friend”.',
+      step4: 'Paste the code',
+      home: '← Back to home',
+    },
+    reset: {
+      doneTitle: 'Password updated',
+      doneSub: 'Go back to the Oyan app and log in with your new password.',
+      checkTitle: 'Reset password',
+      checking: 'Checking the link…',
+      newTitle: 'New password',
+      newSub: 'Come up with a new password to log in.',
+      phNew: 'New password',
+      phRepeat: 'Repeat password',
+      saving: 'Saving…',
+      save: 'Save password',
+      linkInvalid: 'This link is invalid or has expired. Request a new one in the app.',
+      tooShort: 'The password must be at least 6 characters.',
+      mismatch: 'Passwords don’t match.',
+      failed: 'Couldn’t update the password',
     },
   },
 }
@@ -416,9 +618,13 @@ function detect() {
     // приватный режим — просто игнорируем хранилище
   }
   if (saved && messages[saved]) return saved
-  const nav = (navigator.language || '').toLowerCase()
-  // Казахский — родной язык продукта, поэтому он же и для kk-локали браузера.
-  return nav.startsWith('kk') ? 'kk' : 'ru'
+  // Язык браузера: казахский и русский — как есть; там, где по-русски обычно
+  // понимают лучше, чем по-английски (Беларусь, Центральная Азия), — русский;
+  // остальным — английский. Так же выбирает язык приложение.
+  const lang = (navigator.languages?.[0] || navigator.language || '').toLowerCase().split(/[-_]/)[0]
+  if (lang === 'kk') return 'kk'
+  if (['ru', 'be', 'ky', 'tg', 'uz', 'tk'].includes(lang)) return 'ru'
+  return 'en'
 }
 
 export const locale = ref(detect())

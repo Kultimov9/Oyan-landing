@@ -238,8 +238,11 @@
 <script setup>
 import { ref } from 'vue'
 import eye from '../assets/eye.png'
+import { locale } from '../i18n'
 
-const lang = ref('ru')
+// Политика есть на русском и английском. Английская открывается сама, если
+// сайт на английском; казахскому читателю — русская, как раньше.
+const lang = ref(locale.value === 'en' ? 'en' : 'ru')
 const year = new Date().getFullYear()
 </script>
 

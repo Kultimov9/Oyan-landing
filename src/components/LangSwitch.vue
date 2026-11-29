@@ -1,5 +1,5 @@
 <template>
-  <div class="lang" role="group" aria-label="Тіл / Язык">
+  <div class="lang" role="group" aria-label="Тіл / Язык / Language">
     <button
       v-for="l in LOCALES"
       :key="l.code"
@@ -46,5 +46,12 @@ import { LOCALES, locale, setLocale } from '../i18n'
 .lang-btn.on {
   background: var(--accent);
   color: var(--bg);
+}
+/* На телефоне в шапке три языка и кнопка «Скачать» — кнопки чуть уже. */
+@media (max-width: 419px) {
+  .lang-btn {
+    padding: 5px 7px;
+    letter-spacing: 0.03em;
+  }
 }
 </style>

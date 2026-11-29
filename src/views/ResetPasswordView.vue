@@ -89,7 +89,7 @@ async function submit() {
     if (e) throw e
     done.value = true
   } catch (e) {
-    error.value = e.message || 'Не удалось обновить пароль'
+    error.value = e.message || t('reset.failed')
   }
   loading.value = false
 }

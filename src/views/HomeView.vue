@@ -96,13 +96,14 @@ const SCENES = [
 
 const storyEl = ref(null)
 const barEls = {}
-const meters = ref('0,0')
+const meters = ref(locale.value === 'en' ? '0' : '0,0')
 const scrolled = ref(false)
 // В финале то же число стоит в тексте сцены — угловой счётчик там лишний.
 const inFinale = ref(false)
 
 // Один CSS-пиксель на телефоне физически мельче, чем на мониторе. Числа
-// примерные — поэтому везде стоит «≈».
+// примерные — поэтому везде стоит «≈». По-английски — в целых футах:
+// американцу «7 ft» понятнее, чем «2,1 м».
 const MM_PER_PX = window.matchMedia('(pointer: coarse)').matches ? 0.16 : 0.26
 
 let ticking = false
@@ -117,7 +118,9 @@ function update() {
   // Одометр считает весь путь пальца, в обе стороны, а не позицию на странице.
   travelled += Math.abs(y - lastY)
   lastY = y
-  const m = ((travelled * MM_PER_PX) / 1000).toFixed(1).replace('.', ',')
+  const metres = (travelled * MM_PER_PX) / 1000
+  const m =
+    locale.value === 'en' ? String(Math.round(metres * 3.28084)) : metres.toFixed(1).replace('.', ',')
   if (m !== meters.value) meters.value = m
   if (!scrolled.value && y > 40) scrolled.value = true
 
@@ -381,8 +384,18 @@ watch(locale, async () => {
   font-size: 13px;
 }
 
-/* На самых узких телефонах слово OYAN не помещается рядом с кнопкой — остаётся знак. */
-@media (max-width: 359px) {
+/* Телефон: в шапке знак, три языка и «Скачать» — промежутки поуже. */
+@media (max-width: 419px) {
+  .nav {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .nav-links {
+    gap: 6px;
+  }
+}
+/* На узких телефонах слово OYAN не помещается рядом с кнопками — остаётся знак. */
+@media (max-width: 374px) {
   .nav .brand-name {
     display: none;
   }
