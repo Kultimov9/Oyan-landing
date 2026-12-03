@@ -2,11 +2,11 @@
   <div class="join">
     <div class="card">
       <img :src="eye" alt="" class="eye" />
-      <h1>{{ t('join.title') }}</h1>
-      <p class="sub">{{ t('join.sub') }}</p>
+      <h1>{{ t(`${ns}.title`) }}</h1>
+      <p class="sub">{{ t(`${ns}.sub`) }}</p>
 
       <div class="code-box">
-        <span class="code-label">{{ t('join.codeLabel') }}</span>
+        <span class="code-label">{{ t(`${ns}.codeLabel`) }}</span>
         <span class="code">{{ code }}</span>
       </div>
 
@@ -20,11 +20,11 @@
         <ol>
           <li>
             <a :href="APP_STORE_URL" target="_blank" rel="noopener" class="store-link">{{
-              t('join.step1Link')
-            }}</a>{{ t('join.step1Rest') }}
+              t(`${ns}.step1Link`)
+            }}</a>{{ t(`${ns}.step1Rest`) }}
           </li>
-          <li>{{ t('join.step2') }}</li>
-          <li>{{ t('join.step3') }}</li>
+          <li>{{ t(`${ns}.step2`) }}</li>
+          <li>{{ t(`${ns}.step3`) }}</li>
           <li>{{ t('join.step4') }} <b>{{ code }}</b>.</li>
         </ol>
       </div>
@@ -41,9 +41,16 @@ import eye from '../assets/eye.png'
 import { t } from '../i18n'
 import { APP_STORE_URL } from '../lib/links'
 
+// Одна страница на два приглашения: в парную привычку (/join/:code) и в
+// челлендж (/c/:code). Тексты разные, код и кнопки — общие.
+const props = defineProps({ kind: { type: String, default: 'pair' } })
+const ns = computed(() => (props.kind === 'challenge' ? 'challengeInvite' : 'join'))
+
 const route = useRoute()
 const code = computed(() => String(route.params.code || ''))
-const deepLink = computed(() => `oyan://join/${code.value}`)
+const deepLink = computed(() =>
+  props.kind === 'challenge' ? `oyan://join?c=${code.value}` : `oyan://join/${code.value}`,
+)
 const copied = ref(false)
 
 async function copy() {

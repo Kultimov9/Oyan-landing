@@ -11,6 +11,7 @@ export default createRouter({
     { path: '/privacy', component: PrivacyView },
     { path: '/reset-password', component: ResetPasswordView },
     { path: '/join/:code', component: JoinView },
+    { path: '/c/:code', component: JoinView, props: { kind: 'challenge' } },
   ],
   scrollBehavior(to) {
     // Хэш от recovery-ссылки (#access_token=…) — не якорь для скролла, пропускаем.
