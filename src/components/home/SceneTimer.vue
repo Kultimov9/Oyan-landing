@@ -1,6 +1,6 @@
 <template>
   <!-- Сцена 3. Телефон с таймером: прокрутка отсчитывает пять минут, в конце
-       привычка засчитывается и серия прибавляет день. -->
+       день засчитывается и дисциплина за 30 дней прибавляет клетку. -->
   <section ref="layer" class="layer timer-scene">
     <div class="timer-glow" />
     <div class="timer-grid">
@@ -45,7 +45,8 @@
               <p class="ui-btn">{{ t('timer.pause') }}</p>
             </div>
 
-            <!-- Готово: привычка засчитана. -->
+            <!-- Готово: день засчитан, в полосе дисциплины загорается сегодняшняя
+                 клетка — как на главной приложения. -->
             <div class="ui ui-done">
               <div class="done-mark">
                 <svg viewBox="0 0 120 120">
@@ -62,10 +63,10 @@
               <p class="done-title">{{ t('timer.done') }}</p>
               <p class="done-sub">{{ t('timer.counted') }}</p>
               <p class="done-streak">
-                🔥 <b ref="streakEl">{{ STREAK_START }}</b> {{ t('timer.streak') }}
+                {{ discText[0] }}<b ref="streakEl">{{ DISC_START }}</b>{{ discText[1] }}
               </p>
-              <div class="done-week">
-                <i v-for="n in 7" :key="n" :class="{ on: n < 7, last: n === 7 }" />
+              <div class="done-days">
+                <i v-for="(on, n) in DISC_DAYS" :key="n" :class="{ on, last: n === DISC_DAYS.length - 1 }" />
               </div>
             </div>
           </div>
@@ -85,9 +86,14 @@ const dialEl = ref(null)
 const timeEl = ref(null)
 const streakEl = ref(null)
 const caps = computed(() => t('timer.caps'))
-// Серия на экране «Готово»: анимация доводит её с 6 до 7. Без анимаций сразу
-// показываем итог.
-const STREAK_START = motionOff() ? 7 : 6
+// «Дисциплина: {n} из 30 дней» — число в разных языках стоит в разных местах.
+const discText = computed(() => t('timer.discipline').split('{n}'))
+// Последние 30 дней: засчитанные — кремовые, пустые — тёмные. Последняя клетка —
+// сегодня, она загорается в конце сцены. Засчитанных до сегодня — 20.
+const DISC_DAYS = [1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1]
+const DISC_BEFORE = DISC_DAYS.slice(0, -1).filter(Boolean).length
+// Анимация доводит число с 20 до 21. Без анимаций сразу показываем итог.
+const DISC_START = motionOff() ? DISC_BEFORE + 1 : DISC_BEFORE
 
 useScene('timer', layer, ({ tl, layer, q, portal }) => {
   const phone = q('.phone')[0]
@@ -167,11 +173,16 @@ useScene('timer', layer, ({ tl, layer, q, portal }) => {
     )
   capIn(tcaps[2], 0.63)
 
-  // Серия: шестой день становится седьмым.
-  const streak = { n: 6 }
-  tl.to(streak, { n: 7, duration: 0.02, snap: { n: 1 } }, 0.69)
-    .fromTo(q('.done-streak'), { scale: 1 }, { scale: 1.14, duration: 0.02, yoyo: true, repeat: 1 }, 0.69)
-    .fromTo(q('.done-week .last'), { scale: 0.3, opacity: 0.2 }, { scale: 1, opacity: 1, duration: 0.03, ease: 'back.out(2)' }, 0.7)
+  // Дисциплина: сегодняшняя клетка загорается, число дней прибавляет один.
+  const streak = { n: DISC_BEFORE }
+  tl.to(streak, { n: DISC_BEFORE + 1, duration: 0.02, snap: { n: 1 } }, 0.69)
+    .fromTo(q('.done-streak'), { scale: 1 }, { scale: 1.1, duration: 0.02, yoyo: true, repeat: 1 }, 0.69)
+    .fromTo(
+      q('.done-days .last'),
+      { scaleY: 0.4, opacity: 0.2 },
+      { scaleY: 1, opacity: 1, duration: 0.03, ease: 'back.out(2)' },
+      0.7,
+    )
     .to(phone, { rotateY: 0, rotateX: 0, scale: 1.04, duration: 0.18, ease: 'power1.inOut' }, 0.64)
 
   // Камера ныряет в телефон. Сначала на его экране, ещё в обычном размере,
@@ -217,7 +228,7 @@ useScene('timer', layer, ({ tl, layer, q, portal }) => {
     }
   })
 
-  // Цифры таймера, кольцо и счётчик серии.
+  // Цифры таймера, кольцо и счётчик дисциплины.
   return () => {
     const s = Math.ceil(clock.s)
     if (timeEl.value) timeEl.value.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -449,19 +460,24 @@ useScene('timer', layer, ({ tl, layer, q, portal }) => {
 .done-streak b {
   font-variant-numeric: tabular-nums;
 }
-.done-week {
+/* Полоса дисциплины за 30 дней — как на главной приложения: узкие клетки,
+   засчитанный день кремовый, пустой — #242424. Сегодня — с обводкой. */
+.done-days {
   display: flex;
-  gap: 0.45em;
+  gap: 0.17em;
   margin-top: 0.9em;
 }
-.done-week i {
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 0.4em;
+.done-days i {
+  width: 0.36em;
+  height: 1.15em;
+  border-radius: 0.18em;
+  background: #242424;
+}
+.done-days i.on {
   background: #f5f0e8;
 }
-.done-week .last {
-  background: linear-gradient(135deg, #7c5cff, #ce5cff);
+.done-days .last {
+  box-shadow: 0 0 0 0.09em #0a0a0a, 0 0 0 0.17em #f5f0e8;
 }
 
 /* Волны от телефона в момент «готово». */

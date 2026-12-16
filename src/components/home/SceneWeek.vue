@@ -17,14 +17,14 @@
       <div class="card-slot">
         <!-- Карточки друзей: до третьей части сцены спрятаны за главной. -->
         <div v-for="(f, i) in fans" :key="i" class="wcard fan" :class="i ? 'fan-r' : 'fan-l'">
-          <i class="wc-aura" />
           <div class="wc-ring"><OyanRing /></div>
           <p class="wc-title">{{ card.title }}</p>
           <p class="wc-range">{{ card.range }}</p>
           <div class="wc-stats">
-            <div class="wstat is-hero">
-              <b>{{ f.value }}</b>
-              <span>{{ f.label }}</span>
+            <div class="wdisc">
+              <span class="wdisc-label">{{ card.discTitle }}</span>
+              <b class="wdisc-value">{{ discValue[0] }}{{ f }}{{ discValue[1] }}</b>
+              <p class="wdisc-dots"><i v-for="n in 7" :key="n" :class="{ on: n <= f }" /></p>
             </div>
           </div>
           <div class="wc-foot">
@@ -36,7 +36,6 @@
           <!-- Содержимое — отдельным слоем: в конце сцены оно гаснет, и пустая
                карточка становится окном в следующую сцену. -->
           <div class="wcard-in">
-            <i class="wc-aura" />
 
             <!-- Сверху и снизу у карточки пустые поля — как раз под шапку и
                  подвал сторис. -->
@@ -51,12 +50,21 @@
             <p class="wc-title">{{ card.title }}</p>
             <p class="wc-range">{{ card.range }}</p>
 
+            <!-- Главная строка — дисциплина недели: «5 из 7 дней» и семь точек. -->
             <div class="wc-stats">
-              <div v-for="(s, i) in card.stats" :key="i" class="wstat" :class="{ 'is-hero': i === 0 }">
+              <div class="wdisc">
+                <span class="wdisc-label">{{ card.discTitle }}</span>
+                <b class="wdisc-value"
+                  >{{ discValue[0] }}<span ref="discEl">{{ DISC_DONE }}</span>{{ discValue[1] }}</b
+                >
+                <p class="wdisc-dots">
+                  <i v-for="(on, n) in DISC_DOTS" :key="n" :class="{ done: on }" />
+                </p>
+              </div>
+              <div v-for="(s, i) in card.stats" :key="i" class="wstat">
                 <b class="wstat-num">{{ s.value }}</b>
                 <span class="wstat-label">{{ s.label }}</span>
               </div>
-              <p class="wc-note">{{ card.note }}</p>
             </div>
 
             <div class="wc-foot">
@@ -96,8 +104,15 @@ import { t } from '../../i18n'
 
 const layer = ref(null)
 const viewsEl = ref(null)
+const discEl = ref(null)
 const caps = computed(() => t('week.caps'))
 const card = computed(() => t('week.card'))
+// «{n} из 7 дней» / «7 күннің {n} күні» — число в разных языках на разных местах.
+const discValue = computed(() => card.value.discValue.split('{n}'))
+// Семь дней недели: засчитанные — кремовые, пустые — тёмные, как на карточке
+// в приложении.
+const DISC_DOTS = [1, 1, 0, 1, 1, 0, 1]
+const DISC_DONE = DISC_DOTS.filter(Boolean).length
 const fans = computed(() => t('week.fans'))
 const reactions = computed(() => t('week.reactions'))
 
@@ -142,19 +157,36 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
   tl.from(q('.week-glow'), { opacity: 0, duration: 0.1 }, 0)
   capIn(wcaps[0], 0.05)
 
-  // 1. Цифры недели. Строки встают по одной и досчитываются до своего числа.
+  // 1. Дисциплина недели: строка встаёт, дни засчитываются по одному — точки
+  // загораются, число растёт.
+  const disc = { v: 0 }
+  const doneDots = q('.wcard.main .wdisc-dots .done')
+  tl.fromTo(
+    q('.wcard.main .wdisc'),
+    { autoAlpha: 0, y: 16 },
+    { autoAlpha: 1, y: 0, duration: 0.03, ease: 'power2.out' },
+    0.08,
+  )
+    .to(disc, { v: DISC_DONE, duration: 0.07, ease: 'none' }, 0.1)
+    .fromTo(
+      doneDots,
+      { backgroundColor: '#242424' },
+      { backgroundColor: '#f5f0e8', duration: 0.01, stagger: 0.07 / DISC_DONE },
+      0.1,
+    )
+
+  // 2. Цифры недели. Строки встают по одной и досчитываются до своего числа.
   // Подпись появляется, когда число уже досчитано: у «2 раза» и «7 раз» разные
   // слова, а подпись на карточке одна.
   const nums = card.value.stats.map(() => ({ v: 0 }))
   rows.forEach((row, i) => {
-    const at = 0.09 + i * 0.05
+    const at = 0.18 + i * 0.05
     tl.fromTo(row, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.03, ease: 'power2.out' }, at)
       .to(nums[i], { v: card.value.stats[i].value, duration: 0.04, ease: 'power1.out' }, at)
       .fromTo(row.querySelector('.wstat-label'), { opacity: 0 }, { opacity: 1, duration: 0.02 }, at + 0.035)
   })
-  tl.fromTo(q('.wc-note'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03 }, 0.24)
 
-  // 2. Тап — и карточка становится сторис: сверху шапка, полоска пошла.
+  // 3. Тап — и карточка становится сторис: сверху шапка, полоска пошла.
   capOut(wcaps[0], 0.31)
   capIn(wcaps[1], 0.35)
   tl.fromTo(q('.wtap'), { scale: 0, opacity: 0.5 }, { scale: 1, opacity: 0, duration: 0.05 }, 0.36)
@@ -169,7 +201,7 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
     .fromTo(q('.story-bar b'), { scaleX: 0 }, { scaleX: 1, duration: 0.42 }, 0.4)
     .to(main, { rotateY: -11, rotateX: 4, duration: 0.1, ease: 'power2.out' }, 0.39)
 
-  // 3. Сторис смотрят: счётчик просмотров, ответы друзей, а из-за карточки
+  // 4. Сторис смотрят: счётчик просмотров, ответы друзей, а из-за карточки
   // выглядывают их собственные.
   capOut(wcaps[1], 0.53)
   capIn(wcaps[2], 0.57)
@@ -196,8 +228,8 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
     )
   })
   // Ответы ложатся поверх нижних цифр — те уходят в тень, чтобы не просвечивать
-  // обрывками. Главная цифра и адрес сайта остаются на виду.
-  tl.to(rows.slice(1).concat(q('.wc-note')), { opacity: 0.14, duration: 0.04 }, 0.61)
+  // обрывками. Дисциплина недели и адрес сайта остаются на виду.
+  tl.to(rows, { opacity: 0.14, duration: 0.04 }, 0.61)
   tl.fromTo(
     q('.wreact'),
     { autoAlpha: 0, scale: 0.6, y: 18 },
@@ -246,6 +278,7 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
 
   // Цифры на карточке и счётчик просмотров.
   return () => {
+    if (discEl.value) discEl.value.textContent = String(Math.round(disc.v))
     numEls.forEach((el, i) => (el.textContent = String(Math.round(nums[i].v))))
     if (viewsEl.value) viewsEl.value.textContent = String(Math.round(views.n))
   }
@@ -355,11 +388,6 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(245, 240, 232, 0.12);
 }
-.wc-aura {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(66% 37.5% at 50% 20.8%, rgba(124, 92, 255, 0.22), transparent);
-}
 .wc-ring {
   position: absolute;
   left: 50%;
@@ -404,7 +432,7 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
   align-items: center;
 }
 .wstat b {
-  font-size: 3.1em;
+  font-size: 2.4em;
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.02em;
@@ -412,21 +440,47 @@ useScene('week', layer, ({ tl, layer, q, portal }) => {
 }
 .wstat span {
   margin-top: 0.4em;
-  font-size: 0.95em;
+  font-size: 0.85em;
   font-weight: 500;
   line-height: 1.2;
   color: #9a9a92;
 }
-.wstat.is-hero b {
-  font-size: 5.2em;
+/* Дисциплина недели — главная строка. Размеры — из weekCard.js (DISC). */
+.wdisc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.5em;
 }
-.wstat.is-hero span {
+.wdisc-label {
   font-size: 1.1em;
-}
-.wc-note {
-  font-size: 0.86em;
   font-weight: 500;
-  color: #6f6f68;
+  line-height: 1.2;
+  color: #9a9a92;
+}
+.wdisc-value {
+  margin-top: 0.15em;
+  font-size: 3.1em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.wdisc-dots {
+  display: flex;
+  gap: 0.85em;
+  margin-top: 0.7em;
+}
+.wdisc-dots i {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #242424;
+}
+.wdisc-dots i.done,
+.wdisc-dots i.on {
+  background: #f5f0e8;
 }
 .wc-foot {
   top: 77.6%;

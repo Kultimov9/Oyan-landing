@@ -16,7 +16,7 @@ export const messages = {
     meta: {
       title: 'Oyan — оян және баста',
       description:
-        'Oyan — лентаға созылған қолды ұстап қалып, сол бес минутты өзіңе қайтаратын әдет трекері. Әдеттер, мақсаттар, рефлексия, жеке AI-тәлімгер, досыңмен жұптық әдеттер және сториске арналған апта қорытындысы.',
+        'Oyan — тәртіп пен әдет трекері: лентаға созылған қолды ұстап қалып, сол бес минутты өзіңе қайтарады. 30 күндегі тәртіп, әдеттер, мақсаттар, рефлексия, жеке AI-тәлімгер, достармен челлендждер және сториске арналған апта қорытындысы.',
     },
     nav: {
       week: 'Апта қорытындысы',
@@ -28,10 +28,10 @@ export const messages = {
       line1: 'Оян.',
       line2: 'Баста.',
       line3: 'Өзгер.',
-      sub: 'Лентаға созылған қолды ұстап қалып, сол бес минутты өзіңе қайтаратын әдет трекері.',
+      sub: 'Тәртіп — ерік-жігер емес, күн сайынғы кішкентай іс. Oyan лентаға созылған қолды ұстап қалып, бес минутты есептелген күнге айналдырады.',
       scroll: 'айналдыр — бұл қолыңнан келеді',
       newTag: 'Жаңа',
-      newText: 'Сториске апта қорытындысы',
+      newText: 'Апта тәртібі — сторисқа',
     },
     // Сцена «лента»: бір минутқа ашылған Instagram және оны ұстап қалатын баннер.
     feed: {
@@ -54,15 +54,16 @@ export const messages = {
           title: 'Марафон емес. Бір шағын қадам.',
           sub: 'Қаласаң — жалғастырасың. Қаламасаң — осының өзі жеткілікті.',
         },
-        { title: 'Есептелді. Серия өсіп келеді.', sub: 'Шағын қадамдар әдетке айналады.' },
+        { title: 'Күн есептелді.', sub: 'Бір іс жеткілікті — күн тәртіпке қосылады. Көп керек емес. Күн сайын керек.' },
       ],
       back: 'Артқа',
       habit: 'Оқу',
       hint: 'Жай ғана баста — кез келген сәтте тоқтай аласың',
       pause: 'Кідірту',
       done: 'Дайын',
-      counted: 'Әдет есептелді',
-      streak: 'күн қатарынан',
+      counted: 'Күн есептелді',
+      // Тәртіп: 30 күннің ішінде есептелген күндер — қосымшадағыдай.
+      discipline: 'Тәртіп: 30 күннің {n} күні',
     },
     // Сцена «апта қорытындысы»: сториске арналған карточка. Карточкадағы
     // жазулар қосымшадағымен бірдей (startupApp, src/i18n.js → week).
@@ -70,8 +71,8 @@ export const messages = {
       eyebrow: 'Апта қорытындысы',
       caps: [
         {
-          title: 'Жексенбіде — сенің аптаң.',
-          sub: 'Oyan оны бір карточкаға жинайды: лентаның орнына неше рет істі таңдағаның көрінеді.',
+          title: 'Жексенбіде — апта тәртібі.',
+          sub: 'Oyan аптаңды бір карточкаға жинайды: неше күн есептелді және неше рет іс лентаны жеңді.',
         },
         {
           title: 'Бір рет бассаң — сториске кетеді.',
@@ -85,21 +86,19 @@ export const messages = {
       card: {
         title: 'Менің аптам',
         range: '9–15 қараша',
+        // Басты жол — апта тәртібі, қосымшадағы карточкадағыдай.
+        discTitle: 'Апта тәртібі',
+        discValue: '7 күннің {n} күні',
         stats: [
-          { value: 7, label: 'рет лентаның орнына істі таңдадым' },
-          { value: 35, label: 'минут скроллдың орнына іс' },
-          { value: 12, label: 'әдет орындалды' },
+          { value: 9, label: 'рет лентаның орнына істі таңдадым' },
+          { value: 64, label: 'минут скроллдың орнына іс' },
         ],
-        note: '23 рет лентаға тартылдым',
         tagline: 'лентаға жабысып қалуға қарсы қосымша',
         site: 'oyan-app.netlify.app',
       },
       story: { you: 'Сенің сторисің', now: 'қазір' },
       reactions: ['Бұл қандай қосымша?', 'Мен де бастаймын 🔥', 'Сілтемесін жіберші'],
-      fans: [
-        { value: 4, label: 'рет лентаның орнына істі таңдадым' },
-        { value: 11, label: 'рет лентаның орнына істі таңдадым' },
-      ],
+      fans: [4, 6],
     },
     // Сцена «ішінде не бар»: мүмкіндіктер карточкалары.
     reel: {
@@ -108,7 +107,7 @@ export const messages = {
       cards: [
         {
           title: 'Әдеттер',
-          text: 'Бір рет басып бастайсың, таймер мен серия бар. Бүгін орындасаң — серия өседі.',
+          text: 'Бір рет басып бастайсың, таймер мен серия бар. Бүгін орындасаң — күн есептеледі.',
         },
         {
           title: 'Күні бар тапсырмалар',
@@ -123,10 +122,13 @@ export const messages = {
           text: 'Кешке жарты минут: көңіл күй, не кедергі болды, күн туралы бір-екі сөз.',
         },
         {
-          title: 'Досыңмен бірге',
-          text: 'Жұптық әдет пен ортақ серия. Досың баяуласа — түрткі сал.',
+          title: 'Достармен челлендж',
+          text: 'Бәріне бір әдет: бүгін кім белгіленгенін көресің. Бірге тәртіп ұзағырақ сақталады.',
         },
-        { title: 'Прогресс', text: 'Жылу картасы мен графиктер ырғағыңды көрсетеді.' },
+        {
+          title: '30 күндегі тәртіп',
+          text: 'Кемінде бір іс жасалған күн есептеледі. Бір бос күн — қалыпты, бастысы — қатарынан екеуі болмасын.',
+        },
       ],
       ui: {
         habits: ['💪 Жаттығу', '📚 Оқу', '📘 Ағылшын'],
@@ -142,19 +144,19 @@ export const messages = {
         goalSteps: ['«Атомдық әдеттер»', '«Абай жолы», 1-том', '«Ойлау: жылдам және баяу»'],
         mood: 'Күнің қалай өтті?',
         obstacles: ['Күш болмады', 'Телефонға алаңдадым', 'Уақыт болмады'],
-        pair: 'Досыңмен жүгіру',
+        pair: '«Жүгіру» челленджі',
         you: 'Сен',
         friend: 'Досың',
         nudge: 'Түрткі салу 👋',
-        days: '30 күн',
+        discLabel: '30 күндегі тәртіп',
       },
     },
     ai: {
       eyebrow: 'Жеке AI-тәлімгер',
       title1: 'Ол сені біледі',
       title2: 'және алға шақырады',
-      chips: ['💪 Жаттығу — орындалды', '📚 Оқу · 4 күн қатарынан', '😮‍💨 Кеше күш болмады', '🎯 Мақсат: 10 кітап'],
-      msg: 'Сәлем. Бүгін жаттығып үлгеріпсің — жақсы бастама. Көңіл күй бар кезде оқуға бес минут табасың ба?',
+      chips: ['💪 Жаттығу — орындалды', '📈 Тәртіп: 30 күннің 21-і', '😮‍💨 Кеше күш болмады', '🎯 Мақсат: 10 кітап'],
+      msg: 'Жаттығу жасалды — күн есептелді. 30 күннің 21 күні: маховик айнала бастады. Көңіл күй барда оқуға бес минут табыла ма?',
       btnPrimary: '5 минут бастау →',
       btnGhost: 'Қазір емес — кешке еске сал',
       note: 'Негізінде — Anthropic компаниясының Claude моделі. Жылы, нақты, қысымсыз сөйлейді. Деректер тек сенің келісіміңмен жіберіледі.',
@@ -168,7 +170,7 @@ export const messages = {
     },
     cta: {
       title: 'Ояну уақыты',
-      sub: 'Бүгін бір қадам — ертеңгі сен рақмет айтады.',
+      sub: 'Тәртіп — күн сайынғы кішкентай іс. Алғашқы шаршы — бүгін.',
       appStore: 'Жақында App Store-да',
       appStoreReady: 'App Store-дан жүктеу',
       googlePlay: 'Жақында Google Play-де',
@@ -225,7 +227,7 @@ export const messages = {
     meta: {
       title: 'Oyan — проснись и начни',
       description:
-        'Oyan — трекер привычек, который перехватывает ленту и возвращает тебе пять минут. Привычки, цели, рефлексия, личный AI-наставник, парные привычки с друзьями и итоги недели карточкой для сторис.',
+        'Oyan — трекер дисциплины и привычек, который перехватывает ленту и возвращает тебе пять минут. Дисциплина за 30 дней, привычки, цели, рефлексия, личный AI-наставник, челленджи с друзьями и итоги недели карточкой для сторис.',
     },
     nav: {
       week: 'Итоги недели',
@@ -237,18 +239,19 @@ export const messages = {
       line1: 'Проснись.',
       line2: 'Начни.',
       line3: 'Меняйся.',
-      sub: 'Трекер привычек, который перехватывает ленту и возвращает тебе твои пять минут.',
+      sub: 'Дисциплина — не сила воли, а маленькое дело каждый день. Oyan перехватывает ленту и превращает пять минут в засчитанный день.',
       scroll: 'листай — ты это умеешь',
       newTag: 'Новое',
-      newText: 'Итоги недели для сторис',
+      newText: 'Дисциплина недели — в сторис',
     },
     // Сцена «лента»: Instagram «на минутку» и баннер, который его перехватывает.
     feed: {
-      cap1: 'Открыл на минутку.',
+      cap1: 'Только на минутку.',
       clockLabel: 'в ленте',
       cap2: 'И вечер закончился.',
       bannerNow: 'сейчас',
-      bannerTitle: 'Ты открыл Instagram',
+      // Как в приложении: wake.opened.
+      bannerTitle: 'Тянет в Instagram?',
       bannerBody: 'Может, сначала «Чтение»? Всего 5 минут.',
       cap3: 'Oyan ловит этот момент.',
       cap3Sub: 'Без блокировок и запретов. Просто вовремя заданный вопрос.',
@@ -263,15 +266,16 @@ export const messages = {
           title: 'Не марафон. Один маленький шаг.',
           sub: 'Хочешь — продолжишь. Нет — этого уже достаточно.',
         },
-        { title: 'Засчитано. Серия растёт.', sub: 'Маленькие шаги складываются в привычку.' },
+        { title: 'День засчитан.', sub: 'Одного дела хватит — и день идёт в дисциплину. Не нужно много. Нужно каждый день.' },
       ],
       back: 'Назад',
       habit: 'Чтение',
       hint: 'Просто начни — можешь остановиться в любой момент',
       pause: 'Пауза',
       done: 'Готово',
-      counted: 'Привычка засчитана',
-      streak: 'дней подряд',
+      counted: 'День засчитан',
+      // Дисциплина: засчитанные дни за 30 дней — как в приложении.
+      discipline: 'Дисциплина: {n} из 30 дней',
     },
     // Сцена «итоги недели»: карточка для сторис. Надписи на карточке — те же,
     // что в приложении (startupApp, src/i18n.js → week).
@@ -279,8 +283,8 @@ export const messages = {
       eyebrow: 'Итоги недели',
       caps: [
         {
-          title: 'В воскресенье — твоя неделя.',
-          sub: 'Oyan собирает её в одну карточку: сколько раз ты выбрал дело вместо ленты.',
+          title: 'В воскресенье — дисциплина недели.',
+          sub: 'Oyan собирает неделю в одну карточку: сколько дней засчитано и сколько раз дело победило ленту.',
         },
         {
           title: 'Один тап — и она в сторис.',
@@ -294,21 +298,19 @@ export const messages = {
       card: {
         title: 'Моя неделя',
         range: '9–15 ноября',
+        // Главная строка — дисциплина недели, как на карточке в приложении.
+        discTitle: 'Дисциплина недели',
+        discValue: '{n} из 7 дней',
         stats: [
-          { value: 7, label: 'раз выбрал дело вместо ленты' },
-          { value: 35, label: 'минут дела вместо скролла' },
-          { value: 12, label: 'привычек выполнено' },
+          { value: 9, label: 'раз дело победило ленту' },
+          { value: 64, label: 'минуты дела вместо скролла' },
         ],
-        note: '23 раза хотел в ленту',
         tagline: 'приложение против залипания в ленте',
         site: 'oyan-app.netlify.app',
       },
       story: { you: 'Твоя история', now: 'сейчас' },
       reactions: ['Что за приложение?', 'Хочу так же 🔥', 'Скинь ссылку'],
-      fans: [
-        { value: 4, label: 'раза выбрал дело вместо ленты' },
-        { value: 11, label: 'раз выбрал дело вместо ленты' },
-      ],
+      fans: [4, 6],
     },
     // Сцена «что внутри»: карточки возможностей.
     reel: {
@@ -317,7 +319,7 @@ export const messages = {
       cards: [
         {
           title: 'Привычки',
-          text: 'Старт в один тап, таймер и серии. Сделал сегодня — серия растёт.',
+          text: 'Старт в один тап, таймер и серии. Сделано сегодня — день засчитан.',
         },
         {
           title: 'Задачи с датой',
@@ -332,10 +334,13 @@ export const messages = {
           text: 'Полминуты вечером: настроение, что мешало, пара слов о дне.',
         },
         {
-          title: 'Вдвоём с другом',
-          text: 'Парная привычка и общая серия. Друг замедлился — подтолкни.',
+          title: 'Челленджи с друзьями',
+          text: 'Одна привычка на всех: видно, кто уже отметился сегодня. Вдвоём дисциплина держится дольше.',
         },
-        { title: 'Прогресс', text: 'Тепловая карта и графики показывают твой ритм.' },
+        {
+          title: 'Дисциплина за 30 дней',
+          text: 'Засчитан день, в котором сделано хоть одно дело. Один пустой день — нормально, главное — не два подряд.',
+        },
       ],
       ui: {
         habits: ['💪 Разминка', '📚 Чтение', '📘 Английский'],
@@ -350,26 +355,26 @@ export const messages = {
         goalStep: 'Шаг 6 из 10',
         goalSteps: ['«Атомные привычки»', '«Путь Абая», том 1', '«Думай медленно… решай быстро»'],
         mood: 'Как прошёл день?',
-        obstacles: ['Не было сил', 'Отвлёкся на телефон', 'Не было времени'],
-        pair: 'Бег с другом',
+        obstacles: ['Не было сил', 'Телефон отвлёк', 'Не было времени'],
+        pair: 'Челлендж «Бег»',
         you: 'Ты',
         friend: 'Друг',
         nudge: 'Подтолкнуть 👋',
-        days: '30 дней',
+        discLabel: 'дисциплина за 30 дней',
       },
     },
     ai: {
       eyebrow: 'Личный AI-наставник',
       title1: 'Он знает тебя',
       title2: 'и зовёт вперёд',
-      chips: ['💪 Разминка — сделано', '📚 Чтение · 4 дня подряд', '😮‍💨 Вчера не было сил', '🎯 Цель: 10 книг'],
-      msg: 'Привет. Вижу, ты уже размялся сегодня — хороший старт. Может, найдёшь пять минут почитать, пока настрой ещё с тобой?',
+      chips: ['💪 Разминка — сделано', '📈 Дисциплина: 21 из 30', '😮‍💨 Вчера не было сил', '🎯 Цель: 10 книг'],
+      msg: 'Разминка сделана — день уже засчитан. 21 из 30 дней: маховик раскручивается. Пять минут чтения, пока настрой рядом?',
       btnPrimary: 'Начать 5 минут →',
       btnGhost: 'Не сейчас — напомни вечером',
       note: 'В основе — Claude от Anthropic. Говорит тепло, по делу и без давления. Данные уходят в AI только с твоего согласия.',
     },
     finale: {
-      odo1: 'Ты пролистал ≈ {m} м, чтобы дойти сюда.',
+      odo1: 'Пролистано ≈ {m} м, чтобы дойти сюда.',
       odo2: 'Дальше — не листать, а делать.',
       trust: 'Бесплатно · Без рекламы · Для iPhone',
       odoLabel: 'пролистано',
@@ -377,7 +382,7 @@ export const messages = {
     },
     cta: {
       title: 'Пора просыпаться',
-      sub: 'Один шаг сегодня — и завтрашний ты скажет спасибо.',
+      sub: 'Дисциплина — это маленькое дело каждый день. Первая клетка — сегодня.',
       appStore: 'Скоро в App Store',
       appStoreReady: 'Скачать в App Store',
       googlePlay: 'Скоро в Google Play',
@@ -435,7 +440,7 @@ export const messages = {
     meta: {
       title: 'Oyan — wake up and start',
       description:
-        'Oyan is a habit tracker that catches you reaching for the feed and gives you back five minutes. Habits, goals, reflection, a personal AI coach, shared habits with friends, and a weekly recap card for your Stories.',
+        'Oyan is a discipline and habit tracker that catches you reaching for the feed and gives you back five minutes. 30-day discipline, habits, goals, reflection, a personal AI coach, challenges with friends, and a weekly recap card for your Stories.',
     },
     nav: {
       week: 'Weekly recap',
@@ -447,10 +452,10 @@ export const messages = {
       line1: 'Wake up.',
       line2: 'Start.',
       line3: 'Grow.',
-      sub: 'A habit tracker that catches you reaching for the feed and gives you back your five minutes.',
+      sub: 'Discipline isn’t willpower. It’s one small thing every day. Oyan catches you reaching for the feed and turns five minutes into a day that counts.',
       scroll: 'scroll — you’re good at it',
       newTag: 'New',
-      newText: 'Weekly recap for your Stories',
+      newText: 'Your week’s discipline, ready for Stories',
     },
     // Сцена «лента».
     feed: {
@@ -473,23 +478,24 @@ export const messages = {
           title: 'Not a marathon. One small step.',
           sub: 'Want to keep going? Go on. If not — that’s already enough.',
         },
-        { title: 'Done. Your streak grows.', sub: 'Small steps add up to a habit.' },
+        { title: 'The day counts.', sub: 'One small thing is enough to count the day toward your discipline. Not a lot — just every day.' },
       ],
       back: 'Back',
       habit: 'Reading',
       hint: 'Just start — you can stop anytime',
       pause: 'Pause',
       done: 'Done',
-      counted: 'Habit counted',
-      streak: 'days in a row',
+      counted: 'Day counted',
+      // Discipline: days that counted out of the last 30, as in the app.
+      discipline: 'Discipline: {n} of 30 days',
     },
     // Сцена «итоги недели»: надписи на карточке — как в приложении.
     week: {
       eyebrow: 'Weekly recap',
       caps: [
         {
-          title: 'On Sunday — your week.',
-          sub: 'Oyan sums it up in one card: how many times you chose doing over scrolling.',
+          title: 'On Sunday — your week’s discipline.',
+          sub: 'Oyan sums up your week in one card: how many days counted and how many times you chose doing over scrolling.',
         },
         {
           title: 'One tap — and it’s in your Stories.',
@@ -503,21 +509,18 @@ export const messages = {
       card: {
         title: 'My week',
         range: 'November 9–15',
+        discTitle: 'Discipline this week',
+        discValue: '{n} of 7 days',
         stats: [
-          { value: 7, label: 'times I chose doing over scrolling' },
-          { value: 35, label: 'minutes of doing instead of scrolling' },
-          { value: 12, label: 'habits completed' },
+          { value: 9, label: 'times I chose doing over scrolling' },
+          { value: 64, label: 'minutes of doing instead of scrolling' },
         ],
-        note: '23 times I reached for the feed',
         tagline: 'the app against doomscrolling',
         site: 'oyan-app.netlify.app',
       },
       story: { you: 'Your story', now: 'now' },
       reactions: ['What app is this?', 'I want this too 🔥', 'Send me the link'],
-      fans: [
-        { value: 4, label: 'times I chose doing over scrolling' },
-        { value: 11, label: 'times I chose doing over scrolling' },
-      ],
+      fans: [4, 6],
     },
     // Сцена «что внутри».
     reel: {
@@ -526,7 +529,7 @@ export const messages = {
       cards: [
         {
           title: 'Habits',
-          text: 'One-tap start, a timer and streaks. Did it today — your streak grows.',
+          text: 'One-tap start, a timer and streaks. Done today — the day counts.',
         },
         {
           title: 'Tasks with a date',
@@ -541,10 +544,13 @@ export const messages = {
           text: 'Thirty seconds in the evening: your mood, what got in the way, a few words about the day.',
         },
         {
-          title: 'Together with a friend',
-          text: 'A shared habit and a shared streak. Friend slowing down? Give them a nudge.',
+          title: 'Challenges with friends',
+          text: 'One habit for everyone: you see who has checked in today. Discipline lasts longer together.',
         },
-        { title: 'Progress', text: 'A heat map and charts show your rhythm.' },
+        {
+          title: '30-day discipline',
+          text: 'A day counts if you did at least one small thing. One empty day is fine — the point is not two in a row.',
+        },
       ],
       ui: {
         habits: ['💪 Warm-up', '📚 Reading', '📘 Spanish'],
@@ -560,19 +566,19 @@ export const messages = {
         goalSteps: ['“Atomic Habits”', '“Deep Work”', '“Thinking, Fast and Slow”'],
         mood: 'How was your day?',
         obstacles: ['No energy', 'Distracted by my phone', 'No time'],
-        pair: 'Running with a friend',
+        pair: '“Running” challenge',
         you: 'You',
         friend: 'Friend',
         nudge: 'Nudge 👋',
-        days: '30 days',
+        discLabel: 'discipline, last 30 days',
       },
     },
     ai: {
       eyebrow: 'Personal AI coach',
       title1: 'It knows you',
       title2: 'and moves you forward',
-      chips: ['💪 Warm-up — done', '📚 Reading · 4 days in a row', '😮‍💨 No energy yesterday', '🎯 Goal: 10 books'],
-      msg: 'Hi. I see you’ve already warmed up today — a good start. Maybe find five minutes to read while you’re still in the mood?',
+      chips: ['💪 Warm-up — done', '📈 Discipline: 21 of 30', '😮‍💨 No energy yesterday', '🎯 Goal: 10 books'],
+      msg: 'Warm-up done — the day already counts. 21 of 30 days: the flywheel is spinning up. Five minutes of reading while the mood is here?',
       btnPrimary: 'Start 5 minutes →',
       btnGhost: 'Not now — remind me tonight',
       note: 'Powered by Claude from Anthropic. Warm, to the point, no pressure. Your data goes to the AI only with your consent.',
@@ -586,7 +592,7 @@ export const messages = {
     },
     cta: {
       title: 'Time to wake up',
-      sub: 'One step today — and tomorrow’s you will say thanks.',
+      sub: 'Discipline is one small thing every day. The first square is today.',
       appStore: 'Coming soon to the App Store',
       appStoreReady: 'Download on the App Store',
       googlePlay: 'Coming soon to Google Play',

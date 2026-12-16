@@ -56,7 +56,7 @@
               <div class="mu-lines"><i /><i /></div>
             </div>
 
-            <!-- 5. Вдвоём с другом -->
+            <!-- 5. Челленджи с друзьями -->
             <div v-else-if="i === 4" class="mu mu-pair">
               <div class="mu-pair-head">
                 <i class="mu-ava">А</i><i class="mu-ava two">Н</i>
@@ -69,12 +69,15 @@
               <p class="mu-nudge">{{ ui.nudge }}</p>
             </div>
 
-            <!-- 6. Прогресс -->
-            <div v-else class="mu mu-heat">
-              <div class="mu-grid">
-                <i v-for="n in 42" :key="n" :style="{ '--o': HEAT[n - 1], '--d': n }" />
+            <!-- 6. Дисциплина за 30 дней — как карточка прогресса на главной
+                 приложения: процент и полоса из 30 дней. -->
+            <div v-else class="mu mu-disc">
+              <p class="mu-pct">
+                <b>{{ DISC_PCT }}%</b><span>{{ ui.discLabel }}</span>
+              </p>
+              <div class="mu-days">
+                <i v-for="(on, n) in DISC" :key="n" :class="{ on, today: n === DISC.length - 1 }" :style="{ '--d': n }" />
               </div>
-              <p class="mu-note">{{ ui.days }}</p>
             </div>
           </div>
 
@@ -107,11 +110,10 @@ const ui = computed(() => t('reel.ui'))
 const active = ref(0)
 const isStatic = motionOff()
 
-// Насыщенность клеток тепловой карты: к концу месяца ритм набирается.
-const HEAT = Array.from({ length: 42 }, (_, i) => {
-  const v = ((i * 37) % 10) / 10
-  return i < 12 ? (v > 0.6 ? 0.35 : 0.1) : i < 28 ? (v > 0.3 ? 0.6 : 0.2) : v > 0.15 ? 1 : 0.45
-})
+// Дисциплина за 30 дней: засчитанные дни и пустые. К концу месяца пустых
+// меньше — маховик раскручивается.
+const DISC = [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+const DISC_PCT = Math.round((DISC.filter(Boolean).length / DISC.length) * 100)
 
 // Движение с «залипанием»: карточка задерживается в центре и быстро сменяется
 // следующей — листается как карусель, а не тянется как лента.
@@ -571,22 +573,44 @@ useScene('reel', layer, ({ tl, layer, q, portal }) => {
   }
 }
 
-/* Тепловая карта. */
-.mu-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.35em;
+/* Дисциплина за 30 дней: процент и полоса, клетки загораются по очереди. */
+.mu-disc {
+  justify-content: center;
 }
-.mu-grid i {
-  aspect-ratio: 1;
+.mu-pct {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2em 0.5em;
+}
+.mu-pct b {
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.mu-pct span {
+  font-size: 0.85em;
+  color: #9a9a92;
+}
+.mu-days {
+  display: flex;
+  gap: 0.16em;
+  margin-top: 0.8em;
+}
+.mu-days i {
+  flex: 1;
+  height: 1.6em;
   border-radius: 0.3em;
-  background: #f5f0e8;
-  opacity: 0.08;
-  transition: opacity 0.4s ease;
-  transition-delay: calc(var(--d) * 14ms);
+  background: #242424;
+  transition: background-color 0.3s ease;
+  transition-delay: calc(var(--d) * 22ms);
 }
-.is-active .mu-grid i {
-  opacity: var(--o);
+.is-active .mu-days i.on {
+  background: #f5f0e8;
+}
+.mu-days i.today {
+  box-shadow: 0 0 0 0.1em #141414, 0 0 0 0.2em #f5f0e8;
 }
 
 @media (min-width: 900px) {
